@@ -1,0 +1,5 @@
+description: Per-key lighting control (see src/key_lighting.c)
+
+compatible: "zmk,behavior-key-lighting"
+
+include: one_param.yaml

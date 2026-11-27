@@ -15,10 +15,10 @@ normal Corne keys. The other six center positions are not used by this keymap.
 - `M + Comma` produces `LBKT` (`[` on an English host layout).
 - `Comma + Dot` produces `RBKT` (`]` on an English host layout and `ъ` on the
   standard Russian host layout).
-- Pressing the outermost left and right thumb keys together toggles RGB
-  underglow.
-- While holding the `Esc` thumb key, use `Q/W` for hue, `E/R` for brightness,
-  and `T` for the next RGB effect.
+- Pressing the outermost left and right thumb keys together toggles the key
+  lighting.
+- While holding the `Esc` thumb key, use `Q/W` for hue, `A/S` for saturation,
+  `E/R` for brightness, and `T` to switch between keypress and solid lighting.
 - `Q + P + joystick press` toggles the `ADJUST` service layer.
 - The five-way switch on the right half controls the mouse pointer; pressing it
   sends a left click.

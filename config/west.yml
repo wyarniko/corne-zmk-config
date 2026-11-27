@@ -6,8 +6,6 @@ manifest:
       url-base: https://github.com/cormoran
     - name: m165437
       url-base: https://github.com/M165437
-    - name: jagonmo
-      url-base: https://github.com/jagonmo
   projects:
     - name: eyelash_corne
       url: https://github.com/a741725193/zmk-new_corne
@@ -34,8 +32,5 @@ manifest:
     - name: nice-view-gem
       remote: m165437
       revision: v0.3.0
-    - name: zmk-pro-rgb
-      remote: jagonmo
-      revision: 787a41ad94621967973f470f0a561586b6beaa73
   self:
     path: config

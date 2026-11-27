@@ -1,7 +1,34 @@
-config RGB_PRO_EYELASH_CALIBRATE
+menuconfig KEY_LIGHTING
+    bool "Per-key lighting (src/key_lighting.c)"
+    select LED_STRIP
+
+if KEY_LIGHTING
+
+config KEY_LIGHTING_CALIBRATE
     bool "LED map calibration mode"
-    depends on RGB_PRO
     help
-      Pressing a key lights the LED with the same index (key N -> LED N)
-      and keeps it lit until the next press. Used with the LED mapper page
-      to find each half's real LED chain order.
+      Pressing key N of a half lights chain cell N and keeps it lit until the
+      next press. Used with the LED mapper page to measure key_to_cell.
+
+config KEY_LIGHTING_BRT_START
+    int "Default brightness (0-100)"
+    range 0 100
+    default 40
+
+config KEY_LIGHTING_BRT_STEP
+    int "Brightness step"
+    default 10
+
+config KEY_LIGHTING_HUE_STEP
+    int "Hue step (degrees)"
+    default 30
+
+config KEY_LIGHTING_SAT_STEP
+    int "Saturation step"
+    default 20
+
+config KEY_LIGHTING_FADE_MS
+    int "Fade-out time of a pressed key (ms)"
+    default 500
+
+endif

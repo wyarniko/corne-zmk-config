@@ -81,13 +81,20 @@ On the `MOUSE` layer:
 - `H/J/K/L` move the pointer Vim-style (left, down, up, right) with the same
   acceleration;
 - the upper-right row controls scrolling;
-- `Q/W` change RGB hue;
-- `E/R` decrease and increase RGB brightness;
-- `T` selects the next RGB effect.
+- `Q/W` change the lighting hue;
+- `A/S` decrease and increase saturation (lowest is pure white);
+- `E/R` decrease and increase brightness;
+- `T` switches the lighting mode.
 
-Lighting is per-key (zmk-pro-rgb module): by default a pressed key lights up
-and fades out. RGB settings are not persisted and reset to this default after
-a restart. The LED map is in `config/rgb_pro_led_map.h`.
+Lighting has two modes (`src/key_lighting.c`):
+
+- **Keypress** (default): a pressed key flashes white and fades out. The LEDs
+  are wired in column groups, so the whole column of the key lights up.
+- **Solid**: all keys light up in one colour, white by default.
+
+Settings are saved to flash. The LED power rail is off while nothing is lit.
+The column map was measured with the calibration builds
+(`*_led_calibration`) and lives in `key_to_cell` in `src/key_lighting.c`.
 
 ## Game Layer
 
