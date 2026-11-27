@@ -4,12 +4,6 @@ menuconfig KEY_LIGHTING
 
 if KEY_LIGHTING
 
-config KEY_LIGHTING_CALIBRATE
-    bool "LED map calibration mode"
-    help
-      Pressing key N of a half lights chain cell N and keeps it lit until the
-      next press. Used with the LED mapper page to measure key_to_cell.
-
 config KEY_LIGHTING_BRT_START
     int "Default brightness (0-100)"
     range 0 100

@@ -2,10 +2,12 @@
  * Per-key lighting for the Eyelash Corne.
  *
  * Two modes:
- * - KEYPRESS: a pressed key flashes white and fades out. The LEDs are wired
- *   in column groups, so the whole column of the key lights up.
- * - SOLID: every key shows one colour (white by default; hue, saturation and
- *   brightness are adjustable).
+ * - KEYPRESS: a pressed key flashes and fades out. The LEDs are wired in
+ *   column groups, so the whole column of the key lights up.
+ * - SOLID: every key is lit.
+ *
+ * Both modes use the same colour: white by default; hue, saturation and
+ * brightness are adjustable.
  *
  * Each half drives its own LED strip (chosen zmk,underglow). The &kl
  * behavior has global locality, so commands apply to both halves. Settings
@@ -57,9 +59,7 @@ enum kl_mode { KL_MODE_KEYPRESS, KL_MODE_SOLID, KL_MODE_COUNT };
  *   12 13 14 15 16 17
  *            18 19 20      (left; right thumbs are 18 19 20 from the inside)
  *
- * key_to_cell: key index -> cell in this half's LED chain. Measure it with
- * the calibration build (CONFIG_KEY_LIGHTING_CALIBRATE), where key N lights
- * cell N.
+ * key_to_cell: key index -> cell in this half's LED chain.
  */
 
 #if defined(CONFIG_ZMK_SPLIT_ROLE_CENTRAL)
@@ -80,19 +80,12 @@ static const int8_t pos_to_key[] = {
 
 BUILD_ASSERT(ARRAY_SIZE(pos_to_key) == 48, "Keymap has 48 positions");
 
-#if defined(CONFIG_KEY_LIGHTING_CALIBRATE)
-static const uint8_t key_to_cell[] = {
-     0,  1,  2,  3,  4,  5,
-     6,  7,  8,  9, 10, 11,
-    12, 13, 14, 15, 16, 17,
-                18, 19, 20,
-};
 /*
  * Measured: only cells 0-5 drive LEDs. Each one is a whole column plus the
  * thumb key below it, counted from the inner column outwards, so a press
  * lights the pressed key's column.
  */
-#elif defined(CONFIG_ZMK_SPLIT_ROLE_CENTRAL)
+#if defined(CONFIG_ZMK_SPLIT_ROLE_CENTRAL)
 static const uint8_t key_to_cell[] = {
     5, 4, 3, 2, 1, 0,
     5, 4, 3, 2, 1, 0,
@@ -185,17 +178,19 @@ static bool wants_power(void) {
 
 static void draw(void) {
     bool lit = cfg.on && active;
-    struct led_rgb solid = hsb_to_rgb(cfg.hue, cfg.sat, cfg.brt);
-    uint8_t white = cfg.brt * 255 / 100;
+    struct led_rgb color = hsb_to_rgb(cfg.hue, cfg.sat, cfg.brt);
 
     for (int i = 0; i < CELLS; i++) {
         if (!lit) {
             pixels[i] = (struct led_rgb){0};
         } else if (cfg.mode == KL_MODE_SOLID) {
-            pixels[i] = solid;
+            pixels[i] = color;
         } else {
-            uint8_t v = white * level[i] / 255;
-            pixels[i] = (struct led_rgb){.r = v, .g = v, .b = v};
+            pixels[i] = (struct led_rgb){
+                .r = color.r * level[i] / 255,
+                .g = color.g * level[i] / 255,
+                .b = color.b * level[i] / 255,
+            };
         }
     }
     led_strip_update_rgb(strip, pixels, CELLS);
@@ -233,11 +228,9 @@ static void render_work_cb(struct k_work *work) {
     }
 
     if (cfg.mode == KL_MODE_KEYPRESS && any_lit()) {
-#if !defined(CONFIG_KEY_LIGHTING_CALIBRATE)
         for (int i = 0; i < CELLS; i++) {
             level[i] = level[i] > FADE_STEP ? level[i] - FADE_STEP : 0;
         }
-#endif
         k_work_reschedule(&render_work, K_MSEC(TICK_MS));
     }
 }
@@ -246,7 +239,7 @@ static void refresh(void) { k_work_reschedule(&render_work, K_NO_WAIT); }
 
 /* ---- Settings ---- */
 
-#if IS_ENABLED(CONFIG_SETTINGS) && !defined(CONFIG_KEY_LIGHTING_CALIBRATE)
+#if IS_ENABLED(CONFIG_SETTINGS)
 
 static void save_work_cb(struct k_work *work) {
     settings_save_one("key_light/state", &cfg, sizeof(cfg));
@@ -332,10 +325,6 @@ static int key_listener(const zmk_event_t *eh) {
         return ZMK_EV_EVENT_BUBBLE;
     }
 
-#if defined(CONFIG_KEY_LIGHTING_CALIBRATE)
-    /* Keep only the last pressed cell lit, so its key is easy to spot. */
-    memset(level, 0, sizeof(level));
-#endif
     level[key_to_cell[key]] = 255;
     refresh();
     return ZMK_EV_EVENT_BUBBLE;
@@ -363,11 +352,7 @@ static int key_lighting_init(void) {
         LOG_ERR("LED strip not ready");
         return -ENODEV;
     }
-#if defined(CONFIG_KEY_LIGHTING_CALIBRATE)
-    cfg.on = true;
-    cfg.mode = KL_MODE_KEYPRESS;
-    cfg.brt = 60;
-#elif IS_ENABLED(CONFIG_SETTINGS)
+#if IS_ENABLED(CONFIG_SETTINGS)
     settings_subsys_init();
     settings_load_subtree("key_light");
 #endif

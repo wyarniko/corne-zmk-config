@@ -88,13 +88,14 @@ On the `MOUSE` layer:
 
 Lighting has two modes (`src/key_lighting.c`):
 
-- **Keypress** (default): a pressed key flashes white and fades out. The LEDs
-  are wired in column groups, so the whole column of the key lights up.
-- **Solid**: all keys light up in one colour, white by default.
+- **Keypress** (default): a pressed key flashes and fades out. The LEDs are
+  wired in column groups, so the whole column of the key lights up.
+- **Solid**: all keys are lit.
+
+Both modes use the same colour, white by default.
 
 Settings are saved to flash. The LED power rail is off while nothing is lit.
-The column map was measured with the calibration builds
-(`*_led_calibration`) and lives in `key_to_cell` in `src/key_lighting.c`.
+The column map lives in `key_to_cell` in `src/key_lighting.c`.
 
 ## Game Layer
 
