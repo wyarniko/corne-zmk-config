@@ -88,23 +88,23 @@ static const uint8_t key_to_cell[] = {
                 18, 19, 20,
 };
 /*
- * Measured: only 6 cells per half drive LEDs, each one a whole column (plus a
- * thumb key), so a press lights the pressed key's column. The left Esc LED
- * never lit on its own; it is grouped with its neighbouring column.
+ * Measured: only cells 0-5 drive LEDs. Each one is a whole column plus the
+ * thumb key below it, counted from the inner column outwards, so a press
+ * lights the pressed key's column.
  */
 #elif defined(CONFIG_ZMK_SPLIT_ROLE_CENTRAL)
 static const uint8_t key_to_cell[] = {
-    10,  4,  5, 11, 17, 20,
-    10,  4,  5, 11, 17, 20,
-    10,  4,  5, 11, 17, 20,
-                11, 17, 20,
+    5, 4, 3, 2, 1, 0,
+    5, 4, 3, 2, 1, 0,
+    5, 4, 3, 2, 1, 0,
+             2, 1, 0,
 };
 #else
 static const uint8_t key_to_cell[] = {
-    18, 12,  6,  0,  1,  7,
-    18, 12,  6,  0,  1,  7,
-    18, 12,  6,  0,  1,  7,
-    18, 12,  6,
+    0, 1, 2, 3, 4, 5,
+    0, 1, 2, 3, 4, 5,
+    0, 1, 2, 3, 4, 5,
+    0, 1, 2,
 };
 #endif
 
