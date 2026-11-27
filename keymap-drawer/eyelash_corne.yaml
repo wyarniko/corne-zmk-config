@@ -149,11 +149,11 @@ layers:
   - {type: held}
   MOUSE:
   - {t: '$$mdi:transfer$$', type: trans}
-  - RGB HUD
-  - RGB HUI
-  - RGB BRD
-  - RGB BRI
-  - RGB EFF
+  - HUE -
+  - HUE +
+  - BRI -
+  - BRI +
+  - LIGHT MODE
   - {t: '$$mdi:transfer$$', type: trans}
   - {t: '$$mdi:transfer$$', type: trans}
   - $$mdi:pan-left$$
@@ -162,8 +162,8 @@ layers:
   - $$mdi:pan-right$$
   - {t: '$$mdi:transfer$$', type: trans}
   - {t: '$$mdi:transfer$$', type: trans}
-  - {t: '$$mdi:transfer$$', type: trans}
-  - {t: '$$mdi:transfer$$', type: trans}
+  - SAT -
+  - SAT +
   - {t: '$$mdi:transfer$$', type: trans}
   - $$mdi:mouse-right-click-outline$$
   - {t: '$$mdi:transfer$$', type: trans}
@@ -375,7 +375,7 @@ combos:
   k: {t: ']', s: '}'}
   l: [MAIN, SYMBOLS, NUMBERS, MOUSE, ADJUST]
 - p: [42, 47]
-  k: RGB TOG
+  k: LIGHT TOG
   l: [MAIN, SYMBOLS, NUMBERS, MOUSE, ADJUST]
 - p: [1, 11, 20]
   k: {t: ADJUST, h: toggle}
